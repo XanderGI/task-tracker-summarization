@@ -11,6 +11,6 @@ public class SummarizationServiceImpl implements SummarizationService {
 
     @Override
     public SummarizeTaskResponseEvent summarize(SummarizeTaskRequestEvent event) {
-        return new SummarizeTaskResponseEvent(event.requestId(), SummarizeStatusCode.OK, "stub-text");
+        return new SummarizeTaskResponseEvent(event.requestId(), SummarizeStatusCode.OK, "correct-summary text");
     }
 }
