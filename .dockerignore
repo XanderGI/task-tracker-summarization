@@ -1,0 +1,14 @@
+build/
+.gradle/
+
+.git/
+.gitignore
+.gitattributes
+.idea/
+*.iml
+
+.env
+.env.*
+
+docker-compose*.y*ml
+HELP.md
