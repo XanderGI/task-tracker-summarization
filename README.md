@@ -8,6 +8,6 @@
 
 ## Запуск
 
-Готовый Docker-образ используется в общем Compose. [Запуск полного стека](https://github.com/XanderGI/task-tracker-deploy#полный-стек).
+Сервис запускается в составе Task Tracker. Docker Compose и инструкция запуска всего проекта находятся в [`task-tracker-deploy`](https://github.com/XanderGI/task-tracker-deploy#полный-стек).
 
 Для запуска из IDE нужны Kafka (`localhost:9094`) и доступ к Gemini API. Передайте в окружение `GEMINI_MODEL` и `GEMINI_API_KEY`.
