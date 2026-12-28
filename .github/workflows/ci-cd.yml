@@ -27,10 +27,6 @@ jobs:
       - name: Run tests
         run: ./gradlew test
 
-        env:
-          GEMINI_MODEL: ${{ secrets.GEMINI_MODEL }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-
   docker:
     runs-on: ubuntu-latest
     needs: test

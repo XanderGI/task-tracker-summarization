@@ -1,14 +1,18 @@
 package io.github.xandergi.tasktracker.summarization.client;
 
+import io.github.xandergi.tasktracker.summarization.config.GeminiClientConfiguration;
 import io.github.xandergi.tasktracker.summarization.dto.GeminiRequestDto;
 import io.github.xandergi.tasktracker.summarization.dto.GeminiResponseDto;
 import io.github.xandergi.tasktracker.summarization.event.SummarizeTaskItem;
 import io.github.xandergi.tasktracker.summarization.event.SummarizeTaskRequestEvent;
 import io.github.xandergi.tasktracker.summarization.prompt.SummarizePromptBuilder;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.condition.EnabledIfEnvironmentVariable;
 import org.springframework.core.io.ClassPathResource;
+import org.springframework.core.retry.RetryPolicy;
+import org.springframework.core.retry.RetryTemplate;
 import org.springframework.web.client.RestClient;
 
 import java.nio.charset.StandardCharsets;
@@ -17,6 +21,7 @@ import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+@Tag("live-llm")
 public class GeminiClientTest {
 
     private String masterPrompt;
@@ -32,14 +37,16 @@ public class GeminiClientTest {
         String geminiModel = System.getenv("GEMINI_MODEL");
         String baseUrl = "https://generativelanguage.googleapis.com";
 
-        String urlPath = "/v1beta/models/" + geminiModel + ":generateContent?key=" + apiKey;
+        String urlPath = "/v1beta/models/".concat(geminiModel).concat(":generateContent");
 
-        RestClient restClient = RestClient.builder()
-                .baseUrl(baseUrl)
-                .defaultHeader(apiKey)
-                .build();
+        RestClient.Builder builder = RestClient.builder();
 
-        this.geminiClient = new GeminiClient(restClient, urlPath);
+        RestClient restClient = new GeminiClientConfiguration()
+                .restClient(builder, baseUrl, apiKey);
+
+        RetryTemplate retryTemplate = new RetryTemplate(RetryPolicy.withMaxRetries(0));
+
+        this.geminiClient = new GeminiClient(restClient, urlPath, retryTemplate);
     }
 
     @Test

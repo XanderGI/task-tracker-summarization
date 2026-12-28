@@ -37,3 +37,31 @@ tasks.withType<Test> {
 tasks.named<Jar>("jar") {
     enabled = false
 }
+
+tasks.named<Test>("test") {
+    useJUnitPlatform {
+        excludeTags("live-llm")
+    }
+}
+
+tasks.register<Test>("liveLlmTest") {
+    testClassesDirs = sourceSets["test"].output.classesDirs
+    classpath = sourceSets["test"].runtimeClasspath
+
+    doFirst {
+        val apiKey = System.getenv("GEMINI_API_KEY")
+        val geminiModel = System.getenv("GEMINI_MODEL")
+
+        if (apiKey.isNullOrBlank()) {
+            throw GradleException("Environment variable GEMINI_API_KEY is missing or blank.")
+        }
+
+        if (geminiModel.isNullOrBlank()) {
+            throw GradleException("Environment variable GEMINI_MODEL is missing or blank.")
+        }
+    }
+
+    useJUnitPlatform {
+        includeTags("live-llm")
+    }
+}
